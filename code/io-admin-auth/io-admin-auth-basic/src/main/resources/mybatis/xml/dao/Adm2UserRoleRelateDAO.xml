@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper
+  namespace="cn.xyz.io.admin.auth.basic.repository.dao.Adm2UserRoleRelateDAO">
+
+  <select id="queryUserRoleRelationBySelective"
+    resultType="cn.xyz.io.admin.auth.api.dto.SimpleAdm2UserRoleRelateDTO">
+  <![CDATA[
+    SELECT 
+      ADM2_USER_ROLE_RELATE.USER_ID userId,
+      WM_CONCAT(ADM2_USER_ROLE_RELATE.ROLE_ID) roleIds,
+      MAX(ADM2_USER_ROLE_RELATE.MODIFY_TIME) modifyTime 
+    FROM INS.ADM2_USER_ROLE_RELATE ADM2_USER_ROLE_RELATE 
+    WHERE _WHERE_CLAUSE_PLACEHOLDER 
+    GROUP BY ADM2_USER_ROLE_RELATE.USER_ID
+  ]]>
+  </select>
+
+  <select id="queryUserDTOsByRoleId"
+    resultMap="cn.xyz.io.admin.auth.basic.repository.mapper.AdmUserMapper.BaseResultMap">
+    <![CDATA[ 
+    SELECT ADM_USER.*
+    FROM INS.ADM_USER ADM_USER, INS.ADM2_USER_ROLE_RELATE ADM2_USER_ROLE_RELATE
+    WHERE ADM_USER.USER_ID=ADM2_USER_ROLE_RELATE.USER_ID
+    AND ADM2_USER_ROLE_RELATE.ROLE_ID=#{roleId}  
+    ]]>
+  </select>
+
+</mapper>

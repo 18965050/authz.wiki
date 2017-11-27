@@ -1,0 +1,83 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>cn.xyz</groupId>
+    <artifactId>ck-medusa</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>ck-medusa-common</artifactId>
+  <packaging>jar</packaging>
+  <description>公共类及工具包</description>
+
+  <dependencies>
+    <!-- encode begin -->
+    <dependency>
+      <groupId>commons-codec</groupId>
+      <artifactId>commons-codec</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcprov-jdk15on</artifactId>
+    </dependency>
+    <!-- encode end -->
+
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- chaos begin -->
+    <dependency>
+      <groupId>cn.xyz</groupId>
+      <artifactId>chaos-external</artifactId>
+      <scope>compile</scope>
+    </dependency>
+        
+    <dependency>
+      <groupId>cn.xyz</groupId>
+      <artifactId>chaos-web</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>cn.xyz</groupId>
+      <artifactId>chaos-mq</artifactId>
+    </dependency>
+    <!-- chaos end -->
+
+    <dependency>
+      <groupId>cn.xyz</groupId>
+      <artifactId>io-admin-auth-api</artifactId>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <finalName>${project.artifactId}</finalName>
+
+    <plugins>
+      <!-- compiler插件, 设定JDK版本 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <source>${java1_6.version}</source>
+          <target>${java1_6.version}</target>
+          <showWarnings>true</showWarnings>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+      </plugin>
+
+      <!-- enforcer插件, 避免被依赖的依赖引入过期的jar包 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

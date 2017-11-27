@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:dubbo="http://code.alibabatech.com/schema/dubbo" xmlns="http://www.springframework.org/schema/beans"
+  xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd
+       http://code.alibabatech.com/schema/dubbo
+       http://code.alibabatech.com/schema/dubbo/dubbo.xsd">
+
+  <dubbo:consumer timeout="${dubbo.consumer.timeout}" />
+
+  <dubbo:reference id="admUserProvider"
+    interface="cn.xyz.io.admin.auth.api.AdmUserProvider" />
+  <dubbo:reference id="admOrganizeProvider"
+    interface="cn.xyz.io.admin.auth.api.AdmOrganizeProvider" />
+  <dubbo:reference id="adm2RoleProvider"
+    interface="cn.xyz.io.admin.auth.api.Adm2RoleProvider" />
+  <dubbo:reference id="adm2ModuleProvider"
+    interface="cn.xyz.io.admin.auth.api.Adm2ModuleProvider" />
+  <dubbo:reference id="adm2PermissionProvider"
+    interface="cn.xyz.io.admin.auth.api.Adm2PermissionProvider" />
+  <dubbo:reference id="adm2MenuProvider"
+    interface="cn.xyz.io.admin.auth.api.Adm2MenuProvider" />
+
+  <dubbo:reference id="loginAndLogoutLogProvider"
+    interface="cn.xyz.io.admin.auth.api.LoginAndLogoutLogProvider" />
+
+  <!--metis基础服务接口 -->
+  <dubbo:reference id="configProvider"
+    interface="com.focustech.ins.metis.mount.config.ConfigProvider" />
+
+  <bean id="configNotifyProviderImpl"
+    class="com.focustech.ins.metis.mount.config.ConfigNotifyProviderImpl" />
+  <dubbo:service ref="configNotifyProviderImpl"
+    interface="com.focustech.ins.metis.mount.config.ConfigNotifyProvider" />
+
+</beans>

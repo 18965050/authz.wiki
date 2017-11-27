@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+
+com-base
+
+exec /usr/sbin/sshd -D

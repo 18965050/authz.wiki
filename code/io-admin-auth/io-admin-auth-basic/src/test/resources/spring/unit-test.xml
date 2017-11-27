@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dubbo="http://code.alibabatech.com/schema/dubbo"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+       http://code.alibabatech.com/schema/dubbo http://code.alibabatech.com/schema/dubbo/dubbo.xsd"
+       default-lazy-init="true">
+
+  <description>保险公司测试配置</description>
+
+  <import resource="classpath:/spring/spring-config.xml"/>
+
+  <dubbo:reference id="loginAndLogoutLogProvider" interface="cn.xyz.io.admin.auth.api.LoginAndLogoutLogProvider"
+                   url="dubbo://localhost:20990"/>
+  <dubbo:reference id="admUserProvider" interface="cn.xyz.io.admin.auth.api.AdmUserProvider"
+                   url="dubbo://localhost:20990"/>
+
+
+</beans>

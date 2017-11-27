@@ -1,0 +1,24 @@
+variables:
+  app_name: ck-medusa-front
+  dist_dir: "dist"
+stages:
+  - preBuild
+  - build
+  - publish
+  - deploy
+cache:
+  paths:
+    - node_modules/
+
+build:
+  stage: build
+  script:
+    - nvm use 8.9.0
+    - yarn config set registry http://192.168.51.44
+    - yarn install
+    - yarn run build
+    - "hash=$(git rev-parse HEAD)"
+    - "tar -zcf ${hash}.tar.gz ${dist_dir}"
+    - "RSYNC_PASSWORD=xyzrsync rsync -vzrtopg -C --delete --include=* ${hash}.tar.gz root@192.168.16.63::xyz_p_test/$app_name/"
+    - branch=`grep -lR ${hash} .git/refs/remotes | sed 's/.git\/refs\/remotes\///g' | sed 's/\//___/g'`
+    - "if [ -n ${branch} ] ; then mv ${hash}.tar.gz ${branch}.tar.gz && RSYNC_PASSWORD=xyzrsync rsync -vzrtopg -C --delete --include=* ${branch}.tar.gz root@192.168.16.63::xyz_p_test/$app_name/ ; fi "

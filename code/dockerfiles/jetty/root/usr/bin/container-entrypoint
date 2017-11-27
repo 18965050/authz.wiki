@@ -1,0 +1,6 @@
+#!/usr/bin/bash
+
+base-init
+source /etc/profile
+
+exec "$@"

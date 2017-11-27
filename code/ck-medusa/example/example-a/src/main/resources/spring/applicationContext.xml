@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+  xmlns:context="http://www.springframework.org/schema/context"
+  xsi:schemaLocation="
+    http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd"
+  default-lazy-init="false">
+
+  <description>Spring公共配置</description>
+
+  <!-- properties 读入 -->
+  <bean id="properties"
+    class="org.springframework.beans.factory.config.PropertiesFactoryBean">
+    <property name="locations">
+      <list>
+        <value>classpath:/properties/medusa.properties</value>
+        <value>classpath:/properties/application.properties</value>
+      </list>
+    </property>
+  </bean>
+
+  <bean id="configLoader" class="cn.xyz.medusa.constants.ConfigLoader">
+    <property name="paths">
+      <list>
+        <value>/properties/medusa.properties</value>
+      </list>
+    </property>
+  </bean>
+
+  <bean class="cn.xyz.chaos.common.utils.SpringContextUtils" />
+
+  <context:property-placeholder
+    ignore-resource-not-found="true" properties-ref="properties" />  
+
+  <import resource="classpath:/shiro/shiro-spring.xml" />
+
+  <import resource="classpath:/mq/fmq.xml" />
+
+</beans>

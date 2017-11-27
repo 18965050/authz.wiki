@@ -1,0 +1,18 @@
+# production
+_book
+npm-debug.log*
+
+# vscode
+.vscode/
+
+# library
+node_modules
+
+# intellij
+.idea/
+*.iml
+/bin/
+
+# eclipse
+.classpath
+.project

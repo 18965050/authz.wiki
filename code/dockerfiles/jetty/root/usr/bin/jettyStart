@@ -1,0 +1,17 @@
+#!/usr/bin/bash
+
+#centos镜像中bash没有which命令, 需要切换为zsh shell来执行
+#exec zsh jetty.sh start
+#不使用jetty.sh启动了, 有些动态的配置不太好控制
+
+JAVA_DEBUG_OPTS=""
+if [ "${IS_DEBUG}" = "true" ];then
+  echo "in debug mode..."
+  JAVA_DEBUG_OPTS=" -Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,address=${DEBUG_PORT},server=y,suspend=n "
+fi;
+
+echo "starting jetty..."
+cd ${JETTY_HOME} && nohup java ${JAVA_DEBUG_OPTS} ${JAVA_OPTS} -jar start.jar > ${JETTY_HOME}/logs/jetty-stdout.log 2>&1 &
+
+# 执行完成不退出
+tail -f /dev/null

@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://maven.apache.org/POM/4.0.0"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cn.xyz</groupId>
+  <artifactId>ck-medusa</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <modules>
+    <module>server</module>
+    <module>client-java</module>
+    <module>example</module>
+    <module>common</module>
+  </modules>
+  <packaging>pom</packaging>
+  <description>美杜莎,Medusa - XYZ 管理中心认证体系应用。</description>
+
+  <scm>
+    <url>http://git.xyz.cn/ck/ck-medusa</url>
+    <connection>scm:git@git.xyz.cn:10022/ck/ck-medusa.git</connection>
+  </scm>
+
+  <!--设定团队 发布仓库 -->
+  <distributionManagement>
+    <repository>
+      <id>ins-releases</id>
+      <name>新一站 Release 仓库</name>
+      <url>http://maven.mic.com/nexus/content/repositories/ins-releases/
+      </url>
+    </repository>
+    <snapshotRepository>
+      <id>ins-snapshots</id>
+      <name>新一站 Snapshot 仓库</name>
+      <url>http://maven.mic.com/nexus/content/repositories/ins-snapshots/
+      </url>
+    </snapshotRepository>
+  </distributionManagement>
+
+  <!-- 项目属性 -->
+  <properties>
+    <dubbo.version>2.5.6</dubbo.version>
+    <jedis.version>2.9.0</jedis.version>
+    <!-- 项目内部依赖版本 -->
+    <chaos.version>0.5.8</chaos.version>
+    <metis.version>1.1.15</metis.version>
+    <!-- 主要依赖库的版本定义 -->
+    <orika.version>1.4.6</orika.version>
+    <!-- Druid 版本 -->
+    <druid.version>1.0.19</druid.version>
+    <spring.version>3.2.11.RELEASE</spring.version>
+    <aspectj.version>1.7.4</aspectj.version>
+    <jetty.version>9.3.2.v20150730</jetty.version>
+    <httpclient.version>4.3.4</httpclient.version>
+    <commons-codec.version>1.10</commons-codec.version>
+    <bouncycastle.version>1.56</bouncycastle.version>
+    <servlet-api.version>3.1.0</servlet-api.version>
+    <guava.version>16.0.1</guava.version>
+    <websocket.version>1.1</websocket.version>
+    <janino.version>2.6.1</janino.version>
+    <!-- test -->
+    <junit.version>4.12</junit.version>
+    <!-- Plugin的属性 -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <java1_6.version>1.6</java1_6.version>
+    <java1_8.version>1.8</java1_8.version>
+    <!-- 服务化各个服务 api 版本 -->
+    <io.admin-auth.version>1.0.0-SNAPSHOT</io.admin-auth.version>
+    <medusa.version>1.0.0-SNAPSHOT</medusa.version>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- dubbo -->
+      <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>dubbo</artifactId>
+        <version>${dubbo.version}</version>
+        <exclusions>
+          <exclusion>
+            <artifactId>spring-beans</artifactId>
+            <groupId>org.springframework</groupId>
+          </exclusion>
+          <exclusion>
+            <artifactId>spring-web</artifactId>
+            <groupId>org.springframework</groupId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+
+      <dependency>
+        <groupId>redis.clients</groupId>
+        <artifactId>jedis</artifactId>
+        <version>${jedis.version}</version>
+      </dependency>
+
+      <!-- 导入项目依赖 -->
+      <!-- pom -->
+      <dependency>
+        <groupId>cn.xyz</groupId>
+        <artifactId>chaos</artifactId>
+        <version>${chaos.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- 项目 -->
+      <dependency>
+        <groupId>cn.xyz</groupId>
+        <artifactId>chaos-bom</artifactId>
+        <version>${chaos.version}</version>
+      </dependency>
+      <!-- spring -->
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-framework-bom</artifactId>
+        <version>${spring.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>cn.xyz</groupId>
+        <artifactId>ck-medusa-common</artifactId>
+        <version>${medusa.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>cn.xyz</groupId>
+        <artifactId>ck-medusa-client-java</artifactId>
+        <version>${medusa.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>cn.xyz</groupId>
+        <artifactId>io-admin-auth-api</artifactId>
+        <version>${io.admin-auth.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>com.focustech.ins</groupId>
+        <artifactId>metis-mount-api</artifactId>
+        <version>${metis.version}</version>
+        <exclusions>
+          <exclusion>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-log4j12</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+      <!-- 内部项目依赖 结束 -->
+
+      <!-- encode begin -->
+      <dependency>
+        <groupId>commons-codec</groupId>
+        <artifactId>commons-codec</artifactId>
+        <version>${commons-codec.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk15on</artifactId>
+        <version>${bouncycastle.version}</version>
+      </dependency>
+      <!-- encode end -->
+
+      <!-- Druid
+      <dependency>
+        <groupId>com.alibaba</groupId>
+        <artifactId>druid</artifactId>
+        <version>${druid.version}</version>
+      </dependency>
+      -->
+
+      <!-- utils START -->
+      <!-- orika -->
+      <dependency>
+        <groupId>ma.glasnost.orika</groupId>
+        <artifactId>orika-core</artifactId>
+        <version>${orika.version}</version>
+      </dependency>
+
+
+      <dependency>
+        <groupId>org.apache.httpcomponents</groupId>
+        <artifactId>httpclient</artifactId>
+        <version>${httpclient.version}</version>
+        <exclusions>
+          <exclusion>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+
+      <dependency>
+        <groupId>com.google.guava</groupId>
+        <artifactId>guava</artifactId>
+        <version>${guava.version}</version>
+      </dependency>
+      <!-- utils END -->
+
+      <dependency>
+        <groupId>org.aspectj</groupId>
+        <artifactId>aspectjrt</artifactId>
+        <version>${aspectj.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.aspectj</groupId>
+        <artifactId>aspectjweaver</artifactId>
+        <version>${aspectj.version}</version>
+      </dependency>
+
+      <dependency>
+        <groupId>javax.servlet</groupId>
+        <artifactId>javax.servlet-api</artifactId>
+        <version>${servlet-api.version}</version>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>jetty-webapp</artifactId>
+        <version>${jetty.version}</version>
+        <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>jetty-annotations</artifactId>
+        <version>${jetty.version}</version>
+        <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>apache-jsp</artifactId>
+        <version>${jetty.version}</version>
+        <scope>test</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.eclipse.jetty</groupId>
+        <artifactId>apache-jstl</artifactId>
+        <version>${jetty.version}</version>
+        <scope>test</scope>
+      </dependency>
+
+      <!-- websocket begin -->
+      <dependency>
+        <groupId>javax.websocket</groupId>
+        <artifactId>javax.websocket-api</artifactId>
+        <version>${websocket.version}</version>
+        <scope>provided</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.eclipse.jetty.websocket</groupId>
+        <artifactId>javax-websocket-server-impl</artifactId>
+        <version>${jetty.version}</version>
+      </dependency>
+      <!-- websocket end -->
+
+      <!-- logback condition -->
+      <dependency>
+        <groupId>org.codehaus.janino</groupId>
+        <artifactId>janino</artifactId>
+        <version>${janino.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <!-- test begin -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- test end -->
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>2.5</version>
+        <configuration>
+          <skip>true</skip>
+        </configuration>
+      </plugin>
+    </plugins>
+
+    <pluginManagement>
+      <plugins>
+        <!-- compiler插件, 设定JDK版本 -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.3</version>
+          <configuration>
+            <source>${java1_8.version}</source>
+            <target>${java1_8.version}</target>
+            <showWarnings>true</showWarnings>
+          </configuration>
+        </plugin>
+
+        <!-- source插件 -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-source-plugin</artifactId>
+          <version>2.2.1</version>
+          <executions>
+            <execution>
+              <id>attach-sources</id>
+              <goals>
+                <goal>jar</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+
+        <!-- enforcer插件, 避免被依赖的依赖引入过期的jar包 -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-enforcer-plugin</artifactId>
+          <version>1.4</version>
+          <executions>
+            <execution>
+              <id>enforce-banned-dependencies</id>
+              <goals>
+                <goal>enforce</goal>
+              </goals>
+              <configuration>
+                <rules>
+                  <requireMavenVersion>
+                    <version>3.0.5</version>
+                  </requireMavenVersion>
+                  <requireJavaVersion>
+                    <version>${java1_6.version}</version>
+                  </requireJavaVersion>
+                  <bannedDependencies>
+                    <searchTransitive>true</searchTransitive>
+                    <excludes>
+                      <exclude>commons-logging</exclude>
+                      <exclude>org.ow2.asm:asm:jar:4.*</exclude>
+                    </excludes>
+                  </bannedDependencies>
+                </rules>
+                <fail>true</fail>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+        <!-- jetty插件, 设定context path与spring profile -->
+        <plugin>
+          <groupId>org.eclipse.jetty</groupId>
+          <artifactId>jetty-maven-plugin</artifactId>
+          <version>${jetty.version}</version>
+          <configuration>
+            <systemProperties>
+              <systemProperty>
+                <name>spring.profiles.active</name>
+                <value>development</value>
+              </systemProperty>
+              <systemProperty>
+                <name>jetty.port</name>
+                <value>8080</value>
+              </systemProperty>
+            </systemProperties>
+            <useTestClasspath>true</useTestClasspath>
+            <stopKey />
+            <stopPort />
+          </configuration>
+        </plugin>
+
+      </plugins>
+    </pluginManagement>
+  </build>
+
+  <profiles>
+    <!--打包可执行war包, 基于Jetty -->
+    <profile>
+      <id>standalone</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-assembly-plugin</artifactId>
+            <executions>
+              <execution>
+                <phase>package</phase>
+                <goals>
+                  <goal>single</goal>
+                </goals>
+                <configuration>
+                  <descriptors>
+                    <descriptor>assembly-standalone.xml</descriptor>
+                  </descriptors>
+                  <archive>
+                    <manifest>
+                      <mainClass>cn.xyz.medusa.Main</mainClass>
+                    </manifest>
+                  </archive>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

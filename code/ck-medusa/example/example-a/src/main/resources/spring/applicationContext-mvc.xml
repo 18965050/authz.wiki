@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns="http://www.springframework.org/schema/beans"
+       xsi:schemaLocation="http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.2.xsd
+    http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+
+  <!-- 数据类型转换. Spring3 之前使用PropertyEditor, 3之后提供了Converter接口 -->
+  <bean id="conversionService"
+        class="org.springframework.context.support.ConversionServiceFactoryBean">
+    <property name="converters">
+      <set>
+        <bean class="cn.xyz.chaos.mvc.converter.StringTrimmerConverter"></bean>
+        <bean class="cn.xyz.chaos.mvc.converter.StringDateConverter">
+          <property name="datePattern" value="yyyy-MM-dd HH:mm:ss" />
+        </bean>
+      </set>
+    </property>
+  </bean>
+
+  <!-- REST中根据URL后缀自动判定Content-Type及相应的View
+  <bean id="contentNegotiationManager"
+    class="org.springframework.web.accept.ContentNegotiationManagerFactoryBean">
+    <property name="mediaTypes">
+      <value>
+        json=application/json
+        xml=application/xml
+      </value>
+    </property>
+  </bean>
+-->
+
+  <mvc:annotation-driven
+    conversion-service="conversionService">
+    <mvc:message-converters register-defaults="true">
+      <!-- 将StringHttpMessageConverter的默认编码设为UTF-8 -->
+      <bean class="org.springframework.http.converter.StringHttpMessageConverter">
+        <constructor-arg value="UTF-8" />
+      </bean>
+    </mvc:message-converters>
+  </mvc:annotation-driven>
+
+  <!-- 定义JSP文件的位置 -->
+  <bean id="jspViewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+    <property name="prefix" value="/WEB-INF/views/" />
+    <property name="suffix" value=".jsp" />
+    <property name="order" value="1" />
+  </bean>
+
+  <mvc:view-controller path="/" view-name="index" />
+
+  <mvc:view-controller path="/auth" view-name="auth" />
+  <mvc:view-controller path="/logout" view-name="logout" />
+
+  <mvc:view-controller path="/noauth" view-name="noauth" />
+
+</beans>

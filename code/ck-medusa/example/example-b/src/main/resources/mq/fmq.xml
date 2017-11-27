@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+  xmlns="http://www.springframework.org/schema/beans"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:util="http://www.springframework.org/schema/util"
+  xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/util
+    http://www.springframework.org/schema/util/spring-util-3.2.xsd"
+>
+
+  <bean id="logoutMsgConfig" class="cn.xyz.chaos.mq.fmq.FmqConsumerConfig">
+    <constructor-arg name="topic">
+      <util:constant static-field="cn.xyz.medusa.constants.MQConst.TOPIC_SSO_LOGOUT" />
+    </constructor-arg>
+    <constructor-arg name="groupId" value="MEDUSA_SSO_CONSUMERGROUP_${common.appName}" />
+    <constructor-arg name="messageHandler">
+      <bean class="cn.xyz.medusa.client.mq.ClientLogoutMsgHandler" >
+        <property name="sessionManager" ref="sessionManager" />
+      </bean>
+    </constructor-arg>
+  </bean>
+  
+  <bean id="secondCacheFmqConsumerConfig" class="cn.xyz.medusa.client.mq.ClientSecondCacheFmqConsumerConfig" />
+
+  <bean id="producer" class="cn.xyz.chaos.mq.fmq.FmqProducerFactoryBean">
+    <property name="configMap">
+      <map>
+        <entry key="bootstrapServer" value="${producer.bootstrapServer}" />
+        <entry key="clientId" value="xyz_${common.appName}" />
+        <entry key="topicSuffix" value="${topicSuffix}" /><!-- 当前环境 topic 后缀 -->
+        <entry key="maxBytesPerMsg" value="${producer.maxBytesPerMsg}" /><!-- 每条消息最大字节数，默认16384[16k] -->
+        <entry key="store_TimeOut" value="${producer.storeTimeOut}" /><!-- 超时时间 ms -->
+      </map>
+    </property>
+  </bean>
+
+  <bean id="consumerManager" class="cn.xyz.chaos.mq.fmq.FmqConsumerManager">
+    <property name="brokerListString" value="${consumer.metadata.broker.list}" />
+    <property name="zkListString" value="${consumer.zookeeper.connect}" />
+    <property name="clientId" value="xyz_${common.appName}" />
+    <property name="topicSuffix" value="${topicSuffix}" />
+    <property name="extraCommonProps">
+      <props>
+        <prop key="zookeeper.connection.timeout.ms">60000</prop>
+      </props>
+    </property>
+    <property name="consumerConfigs">
+      <list>
+        <ref bean="logoutMsgConfig" />
+        <ref bean="secondCacheFmqConsumerConfig" />
+      </list>
+    </property>
+  </bean>
+
+</beans>

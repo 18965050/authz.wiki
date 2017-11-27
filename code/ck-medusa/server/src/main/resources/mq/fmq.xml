@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans
+  xmlns="http://www.springframework.org/schema/beans"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:util="http://www.springframework.org/schema/util"
+  xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/util
+    http://www.springframework.org/schema/util/spring-util-3.2.xsd"
+>
+
+  <bean id="loginMsgConfig" class="cn.xyz.chaos.mq.fmq.FmqConsumerConfig">
+    <constructor-arg name="topic">
+      <util:constant static-field="cn.xyz.medusa.constants.MQConst.TOPIC_SSO_LOGIN"/>
+    </constructor-arg>
+    <constructor-arg name="groupId" value="MEDUSA_SSO_CONSUMERGROUP_LOGIN"/>
+    <constructor-arg name="messageHandler">
+      <bean class="cn.xyz.medusa.mq.LoginMsgHandler"/>
+    </constructor-arg>
+  </bean>
+
+  <!--
+  <bean id="logoutMsgConfig" class="cn.xyz.chaos.mq.fmq.FmqConsumerConfig">
+    <constructor-arg name="topic">
+      <util:constant static-field="cn.xyz.medusa.constants.MQConst.TOPIC_SSO_LOGOUT" />
+    </constructor-arg>
+    <constructor-arg name="groupId" value="MEDUSA_SSO_CONSUMERGROUP_LOGOUT" />
+    <constructor-arg name="messageHandler">
+      <bean class="cn.xyz.medusa.mq.LogoutMsgHandler" >
+        <property name="sessionManager" ref="sessionManager" />
+        <property name="sessionRelationManager" ref="sessionRelationManager"/>
+      </bean>
+    </constructor-arg>
+  </bean>
+   -->
+
+  <bean id="keepAliveMsgConfig" class="cn.xyz.chaos.mq.fmq.FmqConsumerConfig">
+    <constructor-arg name="topic">
+      <util:constant static-field="cn.xyz.medusa.constants.MQConst.TOPIC_SSO_KEEPALIVE"/>
+    </constructor-arg>
+    <constructor-arg name="groupId" value="MEDUSA_SSO_CONSUMERGROUP_KEEPALIVE"/>
+    <constructor-arg name="messageHandler">
+      <bean class="cn.xyz.medusa.mq.KeepAliveMsgHandler">
+        <property name="sessionRelationManager" ref="sessionRelationManager"/>
+        <property name="sessionDAO" ref="redisSessionDAO"/>
+      </bean>
+    </constructor-arg>
+  </bean>
+
+
+  <bean id="syncCacheMsgConfig" class="cn.xyz.chaos.mq.fmq.FmqConsumerConfig">
+    <constructor-arg name="topic">
+      <util:constant static-field="cn.xyz.medusa.constants.MQConst.TOPIC_SSO_CACHESYNC"/>
+    </constructor-arg>
+    <constructor-arg name="groupId" value="MEDUSA_SSO_CONSUMERGROUP_SYNCCACHE"/>
+    <constructor-arg name="messageHandler">
+      <bean class="cn.xyz.medusa.mq.SyncCacheMsgHandler"/>
+    </constructor-arg>
+  </bean>
+
+  <bean id="secondCacheFmqConsumerConfig" class="cn.xyz.medusa.mq.ServerSecondCacheFmqConsumerConfig"/>
+
+  <bean id="logoutWebSocketFmqConsumerConfig" class="cn.xyz.medusa.mq.LogoutWebSocketFmqConsumerConfig"/>
+
+
+  <bean id="producer" class="cn.xyz.chaos.mq.fmq.FmqProducerFactoryBean">
+    <property name="configMap">
+      <map>
+        <entry key="bootstrapServer" value="${producer.bootstrapServer}"/>
+        <entry key="clientId" value="xyz_${app.name}"/>
+        <entry key="topicSuffix" value="${topicSuffix}"/><!-- 当前环境 topic 后缀 -->
+        <entry key="maxBytesPerMsg" value="${producer.maxBytesPerMsg}"/><!-- 每条消息最大字节数，默认16384[16k] -->
+        <entry key="store_TimeOut" value="${producer.storeTimeOut}"/><!-- 超时时间 ms -->
+      </map>
+    </property>
+  </bean>
+
+  <bean id="consumerManager" class="cn.xyz.chaos.mq.fmq.FmqConsumerManager">
+    <property name="brokerListString" value="${consumer.metadata.broker.list}"/>
+    <property name="zkListString" value="${consumer.zookeeper.connect}"/>
+    <property name="clientId" value="xyz_${app.name}"/>
+    <property name="topicSuffix" value="${topicSuffix}"/>
+    <property name="extraCommonProps">
+      <props>
+        <prop key="zookeeper.connection.timeout.ms">60000</prop>
+      </props>
+    </property>
+    <property name="consumerConfigs">
+      <list>
+        <ref bean="loginMsgConfig"/>
+        <!-- <ref bean="logoutMsgConfig" /> -->
+        <ref bean="keepAliveMsgConfig"/>
+        <ref bean="syncCacheMsgConfig"/>
+        <ref bean="secondCacheFmqConsumerConfig"/>
+        <ref bean="logoutWebSocketFmqConsumerConfig"/>
+      </list>
+    </property>
+  </bean>
+
+</beans>
