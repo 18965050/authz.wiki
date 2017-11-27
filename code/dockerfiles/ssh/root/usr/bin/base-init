@@ -1,5 +1,0 @@
-#!/usr/bin/bash
-
-com-base
-
-/usr/sbin/sshd

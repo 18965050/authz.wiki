@@ -1,4 +1,0 @@
-Manifest-Version: 1.0
-Built-By: lvchenggang
-Main-Class: cn.xyz.io.admin.auth.basic.Main
-

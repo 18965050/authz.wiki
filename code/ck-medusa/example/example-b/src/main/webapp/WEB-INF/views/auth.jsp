@@ -1,1 +1,0 @@
-<h1>I've been authenticated</h1>

@@ -1,1 +1,0 @@
-<h1>I don't need authenticated</h1>
